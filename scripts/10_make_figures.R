@@ -4,7 +4,7 @@
 # Run from project root:
 #   Rscript R/10_make_figures.R
 
-source(here::here("R", "utils.R"))
+source(here::here("scripts", "utils.R"))
 
 suppressPackageStartupMessages({
   library(ggplot2)
@@ -97,7 +97,9 @@ het_path <- file.path(paths$outputs_tables, "heterogeneity_meta.csv")
 
 if (file.exists(mr_path)) {
   mr_dt <- fread(mr_path)
-  # Identify unique pair_root values (strip trailing ancestry suffix)
+  # Identify unique pair_root values (strip trailing ancestry suffix). Exclude the
+  # urate→gout sensitivity variants (URATE_GOUT_TRANS, URATE_GOUT_EAS2): they are
+  # reported in the main text, not as standalone per-pair sensitivity forests.
   pair_roots <- unique(sub("_(EUR|EAS|AFR)$", "", mr_dt$pair))
   pair_roots <- pair_roots[!grepl("_TRANS$|EAS2$", pair_roots)]
   for (pr in pair_roots) draw_pair_forest(pr, mr_dt)

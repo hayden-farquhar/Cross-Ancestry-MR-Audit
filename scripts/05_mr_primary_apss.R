@@ -17,7 +17,7 @@
 # Sumstats files are cached by path (the 6 LDL pairs share one EUR LDL file).
 # Cache is bounded to {current exposure, current outcome} to avoid OOM.
 
-source(here::here("R", "utils.R"))
+source(here::here("scripts", "utils.R"))
 
 suppressPackageStartupMessages({
   library(MRAPSS)
@@ -145,7 +145,47 @@ pair_sources <- list(
   NC3_LDL_FRACT_EUR = list(exp_tag = "GLGC", out_tag = "FinnGen_R12",
                            exp_path = file.path(paths$exposures, "GLGC_Graham2021/EUR/LDL_INV_EUR_HRC_1KGP3_others_ALL.meta.singlevar.results.gz"),
                            out_path = file.path(paths$outcomes, "FinnGen_R12/finngen_R12_ST19_FRACT_FOREA.gz"),
-                           ancestry = "EUR", ncase = 4439, nctrl = 463106)
+                           ancestry = "EUR", ncase = 4439, nctrl = 463106),
+
+  # ----- Expanded EAS cross-ancestry slots (amendment 2026-05-29) -----
+  # EAS exposure genome-wide files already on disk; EAS LDSC scores present.
+  # est_paras uses ldscore.dir = EAS; no 1000G PLINK panel needed here.
+  LDL_CAD_EAS       = list(exp_tag = "GLGC", out_tag = "BBJ_PheWeb",
+                           exp_path = file.path(paths$exposures, "GLGC_Graham2021/EAS/LDL_INV_EAS_1KGP3_ALL.meta.singlevar.results.gz"),
+                           out_path = file.path(paths$outcomes, "BBJ_PheWeb/bbj_CAD.tsv.gz"),
+                           ancestry = "EAS", ncase = 32512, nctrl = 146214),
+  HDL_CAD_EAS       = list(exp_tag = "GLGC", out_tag = "BBJ_PheWeb",
+                           exp_path = file.path(paths$exposures, "GLGC_Graham2021/EAS/HDL_INV_EAS_1KGP3_ALL.meta.singlevar.results.gz"),
+                           out_path = file.path(paths$outcomes, "BBJ_PheWeb/bbj_CAD.tsv.gz"),
+                           ancestry = "EAS", ncase = 32512, nctrl = 146214),
+  TG_CAD_EAS        = list(exp_tag = "GLGC", out_tag = "BBJ_PheWeb",
+                           exp_path = file.path(paths$exposures, "GLGC_Graham2021/EAS/logTG_INV_EAS_1KGP3_ALL.meta.singlevar.results.gz"),
+                           out_path = file.path(paths$outcomes, "BBJ_PheWeb/bbj_CAD.tsv.gz"),
+                           ancestry = "EAS", ncase = 32512, nctrl = 146214),
+  TC_CAD_EAS        = list(exp_tag = "GLGC", out_tag = "BBJ_PheWeb",
+                           exp_path = file.path(paths$exposures, "GLGC_Graham2021/EAS/TC_INV_EAS_1KGP3_ALL.meta.singlevar.results.gz"),
+                           out_path = file.path(paths$outcomes, "BBJ_PheWeb/bbj_CAD.tsv.gz"),
+                           ancestry = "EAS", ncase = 32512, nctrl = 146214),
+  LDL_AIS_EAS       = list(exp_tag = "GLGC", out_tag = "BBJ_PheWeb",
+                           exp_path = file.path(paths$exposures, "GLGC_Graham2021/EAS/LDL_INV_EAS_1KGP3_ALL.meta.singlevar.results.gz"),
+                           out_path = file.path(paths$outcomes, "BBJ_PheWeb/bbj_IS.tsv.gz"),
+                           ancestry = "EAS", ncase = 22664, nctrl = 152022),
+  URATE_GOUT_EAS    = list(exp_tag = "CKDGen_Tin2019", out_tag = "GWAScatalog_SSF",
+                           exp_path = file.path(paths$exposures, "CKDGen_Tin2019/urate_chr1_22_LQ_IQ06_mac10_all_741_nstud37_summac400_rsid.txt.gz"),
+                           out_path = file.path(paths$outcomes, "MajorGout2024/gout_eas_GCST90428597.tsv.gz"),
+                           ancestry = "EAS", ncase = 8873, nctrl = 23970),
+  # Concordance check: Major 2024 second-largest EAS gout sub-cohort (GCST90428598).
+  # NOTE: GCST90428598 is the male-only subset of GCST90428597; not independent.
+  URATE_GOUT_EAS2   = list(exp_tag = "CKDGen_Tin2019", out_tag = "GWAScatalog_SSF",
+                           exp_path = file.path(paths$exposures, "CKDGen_Tin2019/urate_chr1_22_LQ_IQ06_mac10_all_741_nstud37_summac400_rsid.txt.gz"),
+                           out_path = file.path(paths$outcomes, "MajorGout2024/gout_eas2_GCST90428598.tsv.gz"),
+                           ancestry = "EAS", ncase = 8196, nctrl = 16582),
+  # A3 identical-exposure urate→gout EUR (trans-ethnic urate, FinnGen gout) — pairs with
+  # URATE_GOUT_EAS for the de-confounded identical-IV transport test.
+  URATE_GOUT_TRANS_EUR = list(exp_tag = "CKDGen_Tin2019", out_tag = "FinnGen_R12",
+                           exp_path = file.path(paths$exposures, "CKDGen_Tin2019/urate_chr1_22_LQ_IQ06_mac10_all_741_nstud37_summac400_rsid.txt.gz"),
+                           out_path = file.path(paths$outcomes, "FinnGen_R12/finngen_R12_M13_GOUT.gz"),
+                           ancestry = "EUR", ncase = 12342, nctrl = 315115)
 )
 
 ld_score_dirs <- list(

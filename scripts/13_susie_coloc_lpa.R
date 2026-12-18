@@ -19,7 +19,7 @@
 #   5. Per pair of (exposure CS × outcome CS), compute coloc PP.H4 via
 #      coloc::coloc.susie(); summarise by maximum H4 over credible-set pairs.
 
-source(here::here("R", "utils.R"))
+source(here::here("scripts", "utils.R"))
 
 suppressPackageStartupMessages({
   library(coloc)
@@ -27,7 +27,7 @@ suppressPackageStartupMessages({
   library(data.table)
 })
 
-OUT_CSV <- file.path(paths$results_tables, "susie_coloc_lpa.csv")
+OUT_CSV <- file.path(paths$outputs_tables, "susie_coloc_lpa.csv")
 WINDOW_CHR <- 6L
 WINDOW_LO  <- 160500000L
 WINDOW_HI  <- 161100000L

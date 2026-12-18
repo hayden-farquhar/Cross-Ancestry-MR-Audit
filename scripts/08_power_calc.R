@@ -8,7 +8,7 @@
 # Run from project root:
 #   Rscript R/08_power_calc.R
 
-source(here::here("R", "utils.R"))
+source(here::here("scripts", "utils.R"))
 
 suppressPackageStartupMessages({ library(data.table) })
 

@@ -21,7 +21,7 @@
 # Writes: outputs/tables/urate_locus_leaveout.csv
 #         outputs/tables/urate_locus_wald.csv
 
-source(here::here("R", "utils.R"))
+source(here::here("scripts", "utils.R"))
 suppressPackageStartupMessages(library(data.table))
 
 # GRCh37 windows. SLC2A9: chr4 ~9.5-10.7 Mb. ABCG2: gene chr4:89.01-89.15 Mb,

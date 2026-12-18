@@ -15,7 +15,7 @@
 #   6. Fit MVMR-IVW (and MVMR-Egger as sensitivity).
 #   7. Write outputs/tables/mvmr_lipid_cad.csv.
 
-source(here::here("R", "utils.R"))
+source(here::here("scripts", "utils.R"))
 
 suppressPackageStartupMessages({
   library(TwoSampleMR)

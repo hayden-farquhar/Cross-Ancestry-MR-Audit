@@ -6,7 +6,7 @@
 # DO NOT RUN before the OSF pre-registration is frozen.
 # Phase 0 gate enforced at runtime by checking osf/registration.md frontmatter.
 
-source(here::here("R", "utils.R"))
+source(here::here("scripts", "utils.R"))
 
 reg_lines <- readLines(repo_path("osf", "registration.md"))
 status_line <- reg_lines[grepl("^\\*\\*Status:\\*\\*", reg_lines)][1]

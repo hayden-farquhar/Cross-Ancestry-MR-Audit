@@ -8,7 +8,7 @@
 # Run from project root:
 #   Rscript R/04_harmonize.R
 
-source(here::here("R", "utils.R"))
+source(here::here("scripts", "utils.R"))
 
 suppressPackageStartupMessages({
   library(TwoSampleMR)
@@ -102,7 +102,44 @@ pair_map <- list(
   # NC-3: LDL-C → forearm fracture (negative control)
   list(pair = "NC3_LDL_FRACT_EUR", exposure_slot = "GLGC_LDL_EUR",  outcome_tag = "FinnGen_R12",
        outcome_path = file.path(paths$outcomes, "FinnGen_R12/finngen_R12_ST19_FRACT_FOREA.gz"),
-       exclude_apoe = TRUE,  is_binary = TRUE,  outcome_ncase = 4439,  outcome_nctrl = 463106)
+       exclude_apoe = TRUE,  is_binary = TRUE,  outcome_ncase = 4439,  outcome_nctrl = 463106),
+
+  # ----- Expanded EAS cross-ancestry slots (amendment 2026-05-29) -----
+  # Reuse the already-extracted EAS exposure instruments; outcomes are public
+  # (BBJ PheWeb; GBMI ancestry-stratified). harmonise_one_pair() SKIPS any pair
+  # whose outcome file is absent, so these are safe to add before download.
+  list(pair = "LDL_CAD_EAS",       exposure_slot = "GLGC_LDL_EAS",      outcome_tag = "BBJ_PheWeb",
+       outcome_path = file.path(paths$outcomes, "BBJ_PheWeb/bbj_CAD.tsv.gz"),
+       exclude_apoe = TRUE,  is_binary = TRUE,  outcome_ncase = 32512, outcome_nctrl = 146214),
+  list(pair = "HDL_CAD_EAS",       exposure_slot = "GLGC_HDL_EAS",      outcome_tag = "BBJ_PheWeb",
+       outcome_path = file.path(paths$outcomes, "BBJ_PheWeb/bbj_CAD.tsv.gz"),
+       exclude_apoe = TRUE,  is_binary = TRUE,  outcome_ncase = 32512, outcome_nctrl = 146214),
+  list(pair = "TG_CAD_EAS",        exposure_slot = "GLGC_TG_EAS",       outcome_tag = "BBJ_PheWeb",
+       outcome_path = file.path(paths$outcomes, "BBJ_PheWeb/bbj_CAD.tsv.gz"),
+       exclude_apoe = TRUE,  is_binary = TRUE,  outcome_ncase = 32512, outcome_nctrl = 146214),
+  list(pair = "TC_CAD_EAS",        exposure_slot = "GLGC_TC_EAS",       outcome_tag = "BBJ_PheWeb",
+       outcome_path = file.path(paths$outcomes, "BBJ_PheWeb/bbj_CAD.tsv.gz"),
+       exclude_apoe = TRUE,  is_binary = TRUE,  outcome_ncase = 32512, outcome_nctrl = 146214),
+  list(pair = "LDL_AIS_EAS",       exposure_slot = "GLGC_LDL_EAS",      outcome_tag = "BBJ_PheWeb",
+       outcome_path = file.path(paths$outcomes, "BBJ_PheWeb/bbj_IS.tsv.gz"),
+       exclude_apoe = TRUE,  is_binary = TRUE,  outcome_ncase = 22664, outcome_nctrl = 152022),
+  list(pair = "URATE_GOUT_EAS",    exposure_slot = "CKDGen_URATE_TRANS", outcome_tag = "GWAScatalog_SSF",
+       outcome_path = file.path(paths$outcomes, "MajorGout2024/gout_eas_GCST90428597.tsv.gz"),
+       exclude_apoe = FALSE, is_binary = TRUE,  outcome_ncase = 8873, outcome_nctrl = 23970),
+  # Concordance check: second-largest Major 2024 EAS gout sub-cohort.
+  # Same trans-ethnic urate exposure → checks whether GCST90428597 result reproduces
+  # in GCST90428598. NOTE: that file is the male-only subset of GCST90428597, so
+  # this is NOT an independent replication (see README, known issues).
+  list(pair = "URATE_GOUT_EAS2",   exposure_slot = "CKDGen_URATE_TRANS", outcome_tag = "GWAScatalog_SSF",
+       outcome_path = file.path(paths$outcomes, "MajorGout2024/gout_eas2_GCST90428598.tsv.gz"),
+       exclude_apoe = FALSE, is_binary = TRUE,  outcome_ncase = 8196, outcome_nctrl = 16582),
+  # A3 identical-exposure re-run of urate→gout EUR using trans-ethnic urate instruments
+  # (same exposure as URATE_GOUT_EAS), so the only varying factor between this pair and
+  # URATE_GOUT_EAS is the gout-outcome ancestry. Isolates whether the K=7 transport-discrepant
+  # signal (Q=14.3, I²=93%) is a true outcome-ancestry effect or an exposure-IV-set artifact.
+  list(pair = "URATE_GOUT_TRANS_EUR", exposure_slot = "CKDGen_URATE_TRANS", outcome_tag = "FinnGen_R12",
+       outcome_path = file.path(paths$outcomes, "FinnGen_R12/finngen_R12_M13_GOUT.gz"),
+       exclude_apoe = FALSE, is_binary = TRUE,  outcome_ncase = 12342, outcome_nctrl = 315115)
 )
 
 

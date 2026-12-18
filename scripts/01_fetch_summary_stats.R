@@ -10,7 +10,7 @@
 # Run from the project root:
 #   Rscript R/01_fetch_summary_stats.R
 
-source(here::here("R", "utils.R"))
+source(here::here("scripts", "utils.R"))
 
 stopifnot(file.exists(paths$snapshot_log))
 

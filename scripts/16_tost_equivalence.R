@@ -12,7 +12,7 @@
 # Reads:  outputs/tables/mr_apss_estimates.csv  (primary estimator = MR-APSS)
 # Writes: outputs/tables/tost_equivalence.csv
 
-source(here::here("R", "utils.R"))
+source(here::here("scripts", "utils.R"))
 suppressPackageStartupMessages(library(data.table))
 
 apss <- fread(here::here("outputs", "tables", "mr_apss_estimates.csv"))

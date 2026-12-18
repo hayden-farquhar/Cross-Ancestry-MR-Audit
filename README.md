@@ -1,20 +1,36 @@
 # Cross-ancestry portability of canonical Mendelian randomization estimates
 
-Analysis code repository for the pre-registered audit of canonical Mendelian randomization exposure–outcome pairs across European and East-Asian ancestries (African-ancestry arm power-limited). The headline result is a larger East-Asian urate→gout causal effect (per 1-SD urate, log-odds slope ratio ~1.9×), the single cross-ancestry exception among seven testable pairs, robust to leaving the ABCG2 and SLC2A9 transporter loci out of both arms. Post-hoc robustness analyses comprise a leave-one-locus-out decomposition, a TOST equivalence test of all pairs, a liability-scale conversion, and an LDSC-free overlap-bias bound.
+Analysis code repository for a pre-registered audit of canonical Mendelian randomization exposure–outcome pairs across European and East-Asian ancestries (African-ancestry arm power-limited). The project is closed; see "Project status and known issues" below before reusing any result.
 
 **Author:** Hayden Farquhar MBBS MPHTM (Independent Researcher, Finley, NSW, Australia). ORCID [0009-0002-6226-440X](https://orcid.org/0009-0002-6226-440X).
 
 **Pre-registration:** OSF DOI [10.17605/OSF.IO/U8TX4](https://doi.org/10.17605/OSF.IO/U8TX4) (frozen 2026-05-21).
 
-**Preprint:** to be posted; this README will be updated with the preprint DOI on deposit.
+**Zenodo archive:** concept DOI [10.5281/zenodo.20340928](https://doi.org/10.5281/zenodo.20340928) (resolves to the latest version). Version-specific DOIs are listed on the Zenodo record; v0.2.1 is [10.5281/zenodo.20696188](https://doi.org/10.5281/zenodo.20696188).
 
-**Zenodo archive:** concept DOI [10.5281/zenodo.20340928](https://doi.org/10.5281/zenodo.20340928) (cite-all-versions); v0.1.0 specific DOI [10.5281/zenodo.20340929](https://doi.org/10.5281/zenodo.20340929).
+## Project status and known issues (18 December 2026)
+
+This project is closed and the accompanying manuscript will not be published. The code and outputs are kept public as a record of the analysis. Please read the points below before reusing any result.
+
+**Headline result not robust.** Versions 0.2.0 and 0.2.1 of this repository describe a larger East Asian urate to gout causal effect that is robust to removing the ABCG2 and SLC2A9 loci. A re-test with an ancestry-matched East Asian exposure GWAS (BioBank Japan serum uric acid, GCST90018757), East Asian LD clumping and the Steiger filter does not support that description. The East Asian to European ratio of the estimates was 1.68 (95% CI 1.35 to 2.10) with inverse-variance weighting on all instruments, 1.25 (0.94 to 1.66) with the weighted median, and 0.61 (0.46 to 0.81) on Steiger-passing instruments. Only 41% of East Asian instruments passed the Steiger filter (82% of European instruments), and heterogeneity among East Asian instruments was extreme (Q = 483 on 40 degrees of freedom). The result should not be cited as evidence of an ancestry difference in the causal effect of urate on gout.
+
+**The East Asian "replication" is not independent.** `URATE_GOUT_EAS2` uses GCST90428598, which is the male-only subset of GCST90428597 (the file used for `URATE_GOUT_EAS`). The two arms share 92% of cases. Any concordance statistic between them is invalid.
+
+**HDL cholesterol instruments, European arm.** The instrument file for HDL cholesterol (European) was malformed: 3,900 rows, against 267 in the LDL cholesterol file built the same way, with truncated variant identifiers. All univariable HDL cholesterol to coronary disease European outputs are unreliable (rows labelled `HDL_CAD_EUR` in the per-method, MR-APSS, heterogeneity and comparison tables, and the corresponding forest plot). The multivariable lipid analysis (script 12) reads the source GWAS files directly and is not affected.
+
+**Units.** Outputs are labelled per 1-SD exposure. The CKDGen urate and ICBP blood pressure summary statistics are not standardised: urate estimates are per 1 mg/dL and blood pressure estimates per 1 mmHg.
+
+**Deviations from the pre-registration.** The registered hypothesis (at least two pairs with significant cross-ancestry heterogeneity) was not supported: one of seven pairs was significant, and the seven-pair set is a sensitivity branch under the registration because the outcome sources were acquired after the freeze. The primary estimator was run on all harmonised instruments, not on the Steiger-passing set the registration specifies. The East Asian urate arm used a trans-ethnic exposure GWAS. Details are in the amendment log of the pre-registration (https://doi.org/10.17605/OSF.IO/U8TX4), entry dated 2026-12-18.
+
+**Tooling note.** Scripts 03 and 12 call PLINK through `ieugwasr::ld_clump_local`. If the PLINK binary cannot run, script 03 falls back silently to distance-based pruning with no LD reference. Check the log for "CLUMPING FAILED" before trusting an instrument file.
+
+**Version 0.3.0 completes the record.** Versions up to 0.2.1 did not include the East Asian arms in the harmonisation, MR-APSS and heterogeneity scripts (04, 05, 09) or in the per-arm estimate tables, although the heterogeneity table and figures were built from them. This version adds the scripts and tables as they were run, and adds the re-test (script 22). No earlier result was recomputed.
 
 ## Overview
 
 The study is a pre-registered, multi-pair, multi-ancestry audit of canonical MR-derived causal claims (LDL → CAD, urate → gout, BMI → T2D, BP → stroke, Lp(a) → CAVS, HbA1c → T2D, lipid → stroke-subtype) using MR-APSS as the primary estimator alongside a seven-method sensitivity panel, colocalisation (`coloc.abf`), multivariable lipid MR, and pre-specified cross-ancestry heterogeneity testing.
 
-This repository contains the analysis code that produces every quantitative finding, table, and figure reported in the accompanying manuscript. Manuscript-preparation code, submission scripts, and editorial-workflow tools are intentionally excluded — this is a reproducibility repository, not a publishing workflow.
+This repository contains the analysis code that produced the quantitative findings, tables, and figures of the (unpublished) manuscript. Manuscript-preparation code, submission scripts, and editorial-workflow tools are intentionally excluded — this is a reproducibility repository, not a publishing workflow.
 
 ## Data sources
 
@@ -128,6 +144,11 @@ Rscript scripts/18_overlap_bias_bound.R   # LDSC-free sample-overlap-bias bound
 python3 scripts/19_produce_loo_figure.py
 python3 scripts/20_produce_urate_gout_figure.py
 python3 scripts/21_h2_empirical_c.py
+
+# 22. Post-hoc re-test of urate→gout with an ancestry-matched East Asian exposure
+#     (needs GCST90018757 harmonised file in data/raw/exposures/BBJ_Sakaue2021/ and
+#     GCST90428599 in data/raw/outcomes/MajorGout2024/; clumps in R, no PLINK needed)
+Rscript scripts/22_urate_matched_eas.R
 ```
 
 Optional: launch the interactive results dashboard.
@@ -162,6 +183,7 @@ streamlit run app/streamlit_app.py
 | `scripts/19_produce_loo_figure.py` | Leave-one-locus-out forest (Fig 3 in the JHG render) | `outputs/figures/figure_loo_urate.png` |
 | `scripts/20_produce_urate_gout_figure.py` | Urate→gout cross-ancestry forest (Fig 2) | `outputs/figures/figure_2_urate_gout_cross_ancestry.png` |
 | `scripts/21_h2_empirical_c.py` | H2 empirical-C sample-overlap analysis + figure | `outputs/tables/h2_empirical_c*.csv`, `outputs/figures/figure_3_h2_empirical_c.png` |
+| `scripts/22_urate_matched_eas.R` | Post-hoc re-test of urate→gout: matched East Asian exposure, East Asian LD clumping, Steiger filter, same-variant comparison | `outputs/tables/urate_matched_eas_estimates.csv`, `urate_matched_eas_contrasts.csv`, `urate_same_variant_comparison.csv` |
 | `scripts/utils.R` | Shared helpers: paths, schema-aware sumstats readers, LD canonicalisation | — |
 | `scripts/audit_data_presence.sh` | Verify every required input file exists + parses | exit 0 = clean |
 | `tests/test_parsers.R` | Smoke tests for the 10 schema-aware sumstats parsers | console output |
@@ -189,13 +211,12 @@ streamlit run app/streamlit_app.py
 
 ## Citation
 
-If you use this code, please cite the accompanying manuscript and this repository:
+There is no accompanying publication. To cite the code or outputs:
 
 ```
 Farquhar H. Cross-ancestry portability of canonical Mendelian randomization
-estimates: a pre-registered audit reveals a structural evidence-base gap.
-Preprint: to be posted. Code: https://doi.org/10.5281/zenodo.20340928
-(concept DOI; cite-all-versions). Pre-registration: OSF DOI
+estimates: analysis code. Zenodo. https://doi.org/10.5281/zenodo.20340928
+(concept DOI; resolves to the latest version). Pre-registration: OSF DOI
 10.17605/OSF.IO/U8TX4.
 ```
 

@@ -19,7 +19,7 @@
 #
 # Writes: outputs/tables/liability_scale_urate_gout.csv
 
-source(here::here("R", "utils.R"))
+source(here::here("scripts", "utils.R"))
 suppressPackageStartupMessages(library(data.table))
 
 # MR-APSS primary urate->gout arms (outputs/tables/mr_apss_estimates.csv).

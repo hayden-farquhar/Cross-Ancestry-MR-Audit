@@ -95,6 +95,55 @@ read_sumstats <- function(path, source_type) {
         BETA = raw$Beta, SE = raw$SE, P = raw$P, N = raw$Neff
       )
     },
+    "BBJ_PheWeb" = {
+      # BioBank Japan (pheweb.jp -> humandbs hum0197), GRCh37, SAIGE output.
+      # VERIFIED header (CAD, 2026-05-29): v / CHR / POS / SNPID / Allele1 /
+      # Allele2 / AC_Allele2 / AF_Allele2 / imputationInfo / N / BETA / SE /
+      # Tstat / p.value / ... — SAIGE codes BETA for Allele2 (the tested allele),
+      # so EA = Allele2, NEA = Allele1, EAF = AF_Allele2.
+      raw <- fread(path)
+      data.table(
+        SNP  = raw$SNPID, CHR = raw$CHR, BP = raw$POS,
+        EA   = toupper(raw$Allele2), NEA = toupper(raw$Allele1),
+        EAF  = suppressWarnings(as.numeric(raw$AF_Allele2)),
+        BETA = suppressWarnings(as.numeric(raw$BETA)),
+        SE   = suppressWarnings(as.numeric(raw$SE)),
+        P    = suppressWarnings(as.numeric(raw[["p.value"]])),
+        N    = suppressWarnings(as.integer(raw$N))
+      )
+    },
+    "GBMI" = {
+      # Global Biobank Meta-analysis Initiative ancestry-stratified release,
+      # GRCh38, rsID-bearing (inverse-variance meta columns).
+      # VERIFY column names against the actual downloaded header before trusting
+      # output. Expected: #CHR / POS / REF / ALT / rsid / all_meta_AF /
+      # inv_var_meta_beta / inv_var_meta_sebeta / inv_var_meta_p.
+      raw <- fread(path)
+      data.table(
+        SNP  = raw$rsid, CHR = raw[["#CHR"]], BP = raw$POS,
+        EA   = toupper(raw$ALT), NEA = toupper(raw$REF),
+        EAF  = suppressWarnings(as.numeric(raw$all_meta_AF)),
+        BETA = suppressWarnings(as.numeric(raw$inv_var_meta_beta)),
+        SE   = suppressWarnings(as.numeric(raw$inv_var_meta_sebeta)),
+        P    = suppressWarnings(as.numeric(raw$inv_var_meta_p)), N = NA_integer_
+      )
+    },
+    "GWAScatalog_SSF" = {
+      # GWAS Catalog GWAS-SSF v1.0 standard upload format.
+      # VERIFIED header (Major 2024 EAS gout GCST90428597, 2026-05-29, GRCh37):
+      # chromosome / base_pair_location / effect_allele / other_allele / beta /
+      # standard_error / effect_allele_frequency / p_value / rs_id / n.
+      raw <- fread(path)
+      data.table(
+        SNP  = raw$rs_id, CHR = raw$chromosome, BP = raw$base_pair_location,
+        EA   = toupper(raw$effect_allele), NEA = toupper(raw$other_allele),
+        EAF  = suppressWarnings(as.numeric(raw$effect_allele_frequency)),
+        BETA = suppressWarnings(as.numeric(raw$beta)),
+        SE   = suppressWarnings(as.numeric(raw$standard_error)),
+        P    = suppressWarnings(as.numeric(raw$p_value)),
+        N    = suppressWarnings(as.integer(raw$n))
+      )
+    },
     "SinnottArmstrong2021" = {
       raw <- fread(path)
       data.table(

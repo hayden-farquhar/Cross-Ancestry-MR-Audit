@@ -1,7 +1,7 @@
 {
   "title": "Cross-ancestry portability of canonical Mendelian randomization estimates: analysis code",
   "upload_type": "software",
-  "description": "<p>Pre-registered audit of canonical Mendelian randomization (MR) exposure-outcome pairs across European and East-Asian ancestries (African-ancestry arm power-limited). The headline result is a larger East-Asian urate-to-gout causal effect (per 1-SD urate, log-odds slope ratio ~1.9x) that is the single cross-ancestry exception among seven testable pairs and is robust to leaving the ABCG2 and SLC2A9 transporter loci out of both arms. The primary estimator is MR-APSS; the sensitivity panel includes IVW, MR-Egger, weighted median, weighted mode, MR-PRESSO, Radial-MR, multivariable lipid MR, and colocalisation (coloc.abf, SuSiE-coloc). Post-hoc robustness analyses (added after the pre-registration was frozen) comprise a leave-one-locus-out and per-locus Wald decomposition of the urate-to-gout contrast, a two-one-sided-test (TOST) equivalence analysis of every cross-ancestry pair, a liability- and risk-difference-scale conversion, and an LDSC-free sample-overlap-bias bound. The repository contains the full analysis pipeline (R + Python) sufficient to reproduce every quantitative result, table, and figure in the accompanying manuscript. Manuscript-preparation and submission scripts are intentionally excluded.</p>",
+  "description": "<p>Analysis code and outputs for a pre-registered audit of canonical Mendelian randomization (MR) exposure-outcome pairs across European and East Asian ancestries. Project status (December 2026): closed; the accompanying manuscript will not be published. The registered hypothesis was not supported (one of seven pairs showed significant cross-ancestry heterogeneity; at least two were required), and the six non-significant pairs were inconclusive, not shown to be equivalent. The one positive result, a larger East Asian urate-to-gout estimate, was not robust in a post-hoc re-test with an ancestry-matched East Asian exposure: the East Asian to European ratio was 1.68 with inverse-variance weighting, 1.25 with the weighted median, and 0.61 on Steiger-passing instruments. It should not be cited as evidence of an ancestry difference in the causal effect of urate on gout. Known defects in earlier outputs (a non-independent East Asian replication arm, a malformed HDL cholesterol instrument file, and unit labels) are listed in the README. The repository is retained as a transparent record of the analysis.</p>",
   "creators": [
     {
       "name": "Farquhar, Hayden",
@@ -34,5 +34,6 @@
       "scheme": "doi"
     }
   ],
-  "access_right": "open"
+  "access_right": "open",
+  "version": "0.3.0"
 }

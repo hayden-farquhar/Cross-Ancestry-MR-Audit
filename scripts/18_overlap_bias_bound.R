@@ -17,7 +17,7 @@
 #
 # Writes: outputs/tables/overlap_bias_bound.csv
 
-source(here::here("R", "utils.R"))
+source(here::here("scripts", "utils.R"))
 suppressPackageStartupMessages(library(data.table))
 
 bA <- 2.29088311690581           # EAS urate->gout MR-APSS log-odds per 1-SD

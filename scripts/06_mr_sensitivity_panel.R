@@ -6,7 +6,7 @@
 # Defensive: each method runs in its own tryCatch so a single failure does not
 # poison the entire pair × ancestry result.
 
-source(here::here("R", "utils.R"))
+source(here::here("scripts", "utils.R"))
 
 suppressPackageStartupMessages({
   library(TwoSampleMR)

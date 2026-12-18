@@ -11,7 +11,7 @@
 #
 # Output: outputs/tables/mr_apss_vs_ivw.csv + console summary.
 
-source(here::here("R", "utils.R"))
+source(here::here("scripts", "utils.R"))
 
 suppressPackageStartupMessages({
   library(data.table)

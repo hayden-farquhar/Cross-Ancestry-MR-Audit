@@ -14,7 +14,7 @@
 # Run from project root:
 #   Rscript R/02_build_ld_panels.R
 
-source(here::here("R", "utils.R"))
+source(here::here("scripts", "utils.R"))
 
 zenodo_sizes <- list(
   EUR = list(bed = 231387159, bim = 51537337, fam = 9557,  afreq = 56496658),

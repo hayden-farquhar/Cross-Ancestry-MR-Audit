@@ -7,7 +7,7 @@
 # Run from project root:
 #   Rscript R/07_coloc.R
 
-source(here::here("R", "utils.R"))
+source(here::here("scripts", "utils.R"))
 
 suppressPackageStartupMessages({
   library(coloc)

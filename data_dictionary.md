@@ -188,3 +188,28 @@ Per-instrument harmonised multi-exposure data underlying the MVMR fit (one row p
 ## `radial_outliers_*.csv`
 
 Per-pair Radial-MR outlier-flagged SNPs (one file per pair). Columns vary by pair but typically include `SNP`, `Q_i`, `Q_i_pval`, `outlier_status`.
+
+## `urate_matched_eas_estimates.csv`
+
+Post-hoc re-test of urate → gout (script 22). One row per arm × instrument set × method, plus one `counts` row per arm. Estimates are log-odds of gout per 1 SD urate.
+
+| Column | Description |
+|--------|-------------|
+| `arm` | `EAS_matched_all` (BioBank Japan urate → GCST90428597 gout), `EAS_matched_male` (→ GCST90428598), `EAS_matched_female` (→ GCST90428599), `EUR_matched` (CKDGen EUR urate → FinnGen R12 gout), and two crossed arms using instruments discovered in the other ancestry |
+| `instrument_set` | `all`, `steiger_pass`, `drop_ABCG2_SLC2A9`, `steiger_pass_drop_loci`, or `summary` |
+| `method` | IVW, weighted median, MR-Egger; `counts` for the summary row |
+| `nsnp` | Number of instruments |
+| `b` / `se` / `pval` | Estimate, SE, p-value. In `counts` rows: `b` = instruments passing Steiger, `se` = fraction passing, `pval` = median F |
+| `Q_ivw` / `Q_df` | Cochran's Q across instruments and its degrees of freedom |
+
+## `urate_matched_eas_contrasts.csv`
+
+East Asian versus European contrasts from the table above: both arm estimates, their difference, the 1-df Q and p-value, and the ratio of estimates with a delta-method 95% interval. `sd_bbj_implied` and `sd_ckd_implied_mgdl` are the trait SDs implied by each exposure file's summary statistics.
+
+## `urate_same_variant_comparison.csv`
+
+Per-variant effects for instruments present in all four files, aligned to the urate-increasing allele in the European data: `b_ue`/`se_ue` urate East Asian, `b_uu`/`se_uu` urate European (per SD), `b_ge`/`se_ge` gout East Asian, `b_gu`/`se_gu` gout European (log-odds).
+
+## `public_data_screen_A1.csv`
+
+Screen of public East Asian outcome sources against the registered power floor (2026-05-29 amendment): slot, exposure variance explained, outcome source, case and control counts, detectable odds ratio at 80% power, and whether the floor is met.
